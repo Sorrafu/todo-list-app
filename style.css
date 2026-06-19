@@ -1,0 +1,136 @@
+/* ---------- General page setup ---------- */
+* {
+  box-sizing: border-box; /* makes padding/borders not mess up our widths */
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #6dd5ed, #2193b0);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ---------- The white card holding everything ---------- */
+.app {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+  text-align: center;
+  color: #2193b0;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+/* ---------- Input row (text box + button) ---------- */
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+#taskInput {
+  flex: 1; /* takes up remaining space */
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#taskInput:focus {
+  border-color: #2193b0;
+}
+
+#addBtn {
+  background: #2193b0;
+  color: white;
+  border: none;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#addBtn:hover {
+  background: #176f86;
+}
+
+/* ---------- The task list ---------- */
+#taskList {
+  list-style: none; /* remove default bullet points */
+}
+
+#taskList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f7f9fa;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  animation: fadeIn 0.2s ease-in;
+}
+
+/* Left side of each task: checkbox + text */
+#taskList li .task-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#taskList li span {
+  font-size: 15px;
+  word-break: break-word;
+}
+
+/* Style for when a task is marked complete */
+#taskList li.completed span {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+#taskList li input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #2193b0;
+}
+
+/* Delete button (the ✕) */
+.delete-btn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.delete-btn:hover {
+  color: #c0392b;
+}
+
+#taskCount {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+}
+
+/* Simple fade-in animation when a task is added */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
